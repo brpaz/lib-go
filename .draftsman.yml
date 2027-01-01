@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://brpaz.github.io/draftsman/schema/config.schema.json
+mode: multi
+
+# The package name is prepended verbatim to the tag, so submodule names need the
+# trailing slash Go module tags require. The root package only gets files that no
+# other package claims.
+packages:
+  - path: ""
+    name: ""
+  - path: tracing
+    name: tracing/
+  - path: db
+    name: db/
+
+tag-format: "{{package}}v{{version}}"
+
+breaking-section: Breaking Changes
+
+categories:
+  - type: fix
+    scope: security
+    section: 🔐 Security
+  - type: feat
+    section: 🚀 Features
+  - type: fix
+    scope: deps
+    section: 🧩 Dependency Updates
+    collapse-after: 5
+  - type: chore
+    scope: deps
+    section: 🧩 Dependency Updates
+  - type: fix
+    section: 🐛 Bug Fixes
+  - type: perf
+    section: ⚡ Performance
+  - type: refactor
+    section: 🚜 Refactor
+  - type: docs
+    section: 📄 Documentation
+  - type: test
+    section: 🧪 Testing
+  - type: ci
+    section: 🧹 Chore
+  - type: build
+    section: 🧹 Chore
+  - type: style
+    section: 🧹 Chore
+  - type: chore
+    section: 🧹 Chore

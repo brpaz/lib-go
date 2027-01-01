@@ -133,11 +133,13 @@ go work use ./mypackage
 
 5. **Update this README** — add a row to the sub-modules table and an entry in the relevant section above.
 
-6. **Add a release-drafter config** at `.github/release-drafter-<name>-config.yml` (copy an existing one and update `name-template` and `tag-template` to use the `mypackage/v$RESOLVED_VERSION` prefix).
-
-7. **Update the release-drafter workflow** (`.github/workflows/release-drafter.yml`) to add a step for the new config.
+6. **Add the module to `packages` in `.draftsman.yml`**, with a trailing slash in `name` (`mypackage/`) so its tags are `mypackage/vX.Y.Z`.
 
 The Taskfile and CI matrix pick up new modules automatically via `git ls-files`, so no changes are needed there.
+
+## Releasing
+
+Each push to `main` updates one draft [GitHub release](https://github.com/brpaz/lib-go/releases) per module with unreleased commits, using [draftsman](https://brpaz.github.io/draftsman/). Publish a draft to create its tag.
 
 ## A note for potential users
 
