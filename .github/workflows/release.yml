@@ -8,29 +8,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  release:
+  draft:
+    name: Draft releases
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
+      pull-requests: read
     steps:
-      - name: Publish Release
-        uses: robgonnella/releasaurus/action@9010a4a5d89d6c00b5f90337edc3fc41cecf15c0 # v1.4.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          command: release
-          command_args: >-
-            --forge github
-            --repo ${{ github.server_url }}/${{ github.repository }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
 
-      - name: Create Release PR
-        uses: robgonnella/releasaurus/action@9010a4a5d89d6c00b5f90337edc3fc41cecf15c0 # v1.4.2
+      - uses: brpaz/draftsman@5521a55b85968a76dca71bc7edfc3b9d6a95e1a2 # v0.4.1
         with:
-          command: release-pr
-          command_args: >-
-            --forge github
-            --debug
-            --repo ${{ github.server_url }}/${{ github.repository }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          command: draft
+          backend: github
+          token: ${{ secrets.GITHUB_TOKEN }}
